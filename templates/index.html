@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bigram Predictor</title>
+   <style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to right, #f3f1f3, #e8eaeb);
+        padding: 40px;
+    }
+
+    .container {
+        max-width: 650px;
+        background: #f4f1f1;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        margin: auto;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 12px 20px;
+        font-size: 16px;
+        background: #30bde3;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #24e28d;
+    }
+
+    .results {
+        margin-top: 30px;
+        padding: 25px;
+        border-radius: 12px;
+        background: linear-gradient(to bottom right, #708fe3, #f144df);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .prediction {
+        padding: 12px 15px;
+        margin: 12px 0;
+        border-radius: 10px;
+        background: #e8f0fe;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-left: 4px solid #f02e7e;
+    }
+
+    .prob-bar {
+        flex: 1;
+        height: 10px;
+        background: #ddd;
+        border-radius: 5px;
+        margin-left: 10px;
+        position: relative;
+    }
+
+    .prob-fill {
+        height: 100%;
+        background: #1bea10;
+        border-radius: 5px;
+    }
+
+    .highlight {
+        font-weight: bold;
+        color: #283593;
+        font-size: 18px;
+    }
+
+    .sentence {
+        font-style: italic;
+        background: #fefae0;
+        padding: 15px;
+        border-left: 5px solid #fbc02d;
+        margin-top: 25px;
+        border-radius: 8px;
+        color: #444;
+    }
+</style>
+
+</head>
+<body>
+    <div class="container">
+        <h2> Bigram next word Predictor</h2>
+        <form method="POST">
+            <label>Enter a phrase</label>
+            <input type="text" name="word" value="{{ word }}" required>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if predictions %}
+        <div class="results">
+            <h4>Top Predictions:</h4>
+            {% for word, prob in predictions %}
+            <div class="prediction">
+                <span {% if loop.index0 == 0 %}class="highlight"{% endif %}>
+                    {{ word }} — {{ (prob * 100) | int }}/100
+                </span>
+                <div class="prob-bar">
+                    <div class="prob-fill" style="width: {{ prob * 100 }}%;"></div>
+                </div>
+            </div>
+            {% endfor %}
+
+            <h4>Generated Sentence:</h4>
+            <div class="sentence">{{ sentence }}</div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
